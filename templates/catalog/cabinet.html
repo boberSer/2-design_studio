@@ -1,0 +1,73 @@
+{% extends 'base.html' %}
+
+{% block title %}Мои заявки — Design.pro{% endblock %}
+
+{% block content %}
+<div class="top-bar">
+    <div>
+        <h1 class="page-title">Мои заявки</h1>
+        <p class="sub-text" style="margin-bottom: 0;">Список отправленных заявок на дизайн</p>
+    </div>
+    <a href="{% url 'application_create' %}" class="btn btn-primary">+ Создать заявку</a>
+</div>
+
+<div class="filters">
+    <a href="{% url 'cabinet' %}?status=all"
+       class="filter-link {% if status_filter == 'all' or not status_filter %}active{% endif %}">Все</a>
+    <a href="{% url 'cabinet' %}?status=new"
+       class="filter-link {% if status_filter == 'new' %}active{% endif %}">Новые</a>
+    <a href="{% url 'cabinet' %}?status=in_progress"
+       class="filter-link {% if status_filter == 'in_progress' %}active{% endif %}">В работе</a>
+    <a href="{% url 'cabinet' %}?status=completed"
+       class="filter-link {% if status_filter == 'completed' %}active{% endif %}">Выполненные</a>
+</div>
+
+{% if applications %}
+    <ul class="app-list">
+        {% for app in applications %}
+            <li class="app-row">
+                <div class="app-main">
+                    {% if app.photo %}
+                        <a href="{{ app.photo.url }}" target="_blank">
+                            <img src="{{ app.photo.url }}" alt="План" class="app-thumb">
+                        </a>
+                    {% endif %}
+                    <div>
+                        <div style="font-size: 12px; color: #666666; margin-bottom: 3px;">
+                            {{ app.created_at|date:"d.m.Y H:i" }} • {{ app.category.name }}
+                        </div>
+                        <strong style="font-size: 15px;">{{ app.title }}</strong>
+                        <p style="margin: 4px 0 0; color: #444444;">{{ app.description }}</p>
+
+                        {% if app.status == 'in_progress' and app.comment %}
+                            <div class="comment-note">
+                                <strong>Комментарий:</strong> {{ app.comment }}
+                            </div>
+                        {% elif app.status == 'completed' and app.design_image %}
+                            <div style="margin-top: 8px;">
+                                <a href="{{ app.design_image.url }}" target="_blank" class="btn btn-sm">Посмотреть дизайн</a>
+                            </div>
+                        {% endif %}
+                    </div>
+                </div>
+
+                <div class="app-side">
+                    {% if app.status == 'new' %}
+                        <span class="status-label status-new">Новая</span>
+                        <a href="{% url 'application_delete' app.pk %}" class="btn btn-danger btn-sm">Удалить</a>
+                    {% elif app.status == 'in_progress' %}
+                        <span class="status-label status-progress">В работе</span>
+                    {% elif app.status == 'completed' %}
+                        <span class="status-label status-completed">Выполнено</span>
+                    {% endif %}
+                </div>
+            </li>
+        {% endfor %}
+    </ul>
+{% else %}
+    <div class="box">
+        <p style="margin: 0 0 10px;">Заявок по выбранному фильтру нет.</p>
+        <a href="{% url 'application_create' %}" class="btn btn-sm">Создать новую заявку</a>
+    </div>
+{% endif %}
+{% endblock %}
