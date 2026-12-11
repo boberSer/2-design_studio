@@ -1,0 +1,22 @@
+{% extends 'base.html' %}
+
+{% block title %}Удаление заявки — Design.pro{% endblock %}
+
+{% block content %}
+<section class="box box-sm">
+    <h1 class="page-title" style="color: #dc2626;">Удаление заявки</h1>
+    <p>Вы действительно хотите удалить заявку <strong>«{{ application.title }}»</strong>?</p>
+
+    <div class="warn-box">
+        Удалить можно только заявку со статусом «Новая». После смены статуса удаление недоступно.
+    </div>
+
+    <form method="post">
+        {% csrf_token %}
+        <div class="form-actions">
+            <button type="submit" class="btn btn-danger">Да, удалить</button>
+            <a href="{% url 'cabinet' %}" class="btn">Отмена</a>
+        </div>
+    </form>
+</section>
+{% endblock %}
