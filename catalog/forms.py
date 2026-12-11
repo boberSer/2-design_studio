@@ -8,15 +8,15 @@ from .models import User, Category, Application
 class UserRegistrationForm(forms.ModelForm):
     fio = forms.CharField(
         label='ФИО',
-        widget=forms.TextInput(attrs={'class': 'form-control', 'placeholder': 'Новоселова Алина'})
+        widget=forms.TextInput(attrs={'class': 'form-control', 'placeholder': 'Филиппи Данила Андреевич'})
     )
     username = forms.CharField(
         label='Логин',
-        widget=forms.TextInput(attrs={'class': 'form-control', 'placeholder': 'alina-nov'})
+        widget=forms.TextInput(attrs={'class': 'form-control', 'placeholder': 'danik'})
     )
     email = forms.EmailField(
         label='Email',
-        widget=forms.EmailInput(attrs={'class': 'form-control', 'placeholder': 'alina.novocelova2007@gmail.com'})
+        widget=forms.EmailInput(attrs={'class': 'form-control', 'placeholder': 'danik@example.com'})
     )
     password = forms.CharField(
         label='Пароль',
