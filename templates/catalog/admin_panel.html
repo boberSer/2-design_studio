@@ -1,0 +1,85 @@
+{% extends 'base.html' %}
+
+{% block title %}Панель администратора — Design.pro{% endblock %}
+
+{% block content %}
+<h1 class="page-title">Панель администратора</h1>
+<p class="sub-text">Управление категориями и обработка заявок</p>
+
+<section class="box">
+    <h2 style="font-size: 16px; margin: 0 0 10px;">Категории ({{ categories|length }})</h2>
+
+    <form action="{% url 'category_add' %}" method="post" class="cat-inline-form">
+        {% csrf_token %}
+        {{ category_form.name }}
+        <button type="submit" class="btn btn-primary">Добавить</button>
+    </form>
+
+    {% if categories %}
+        <ul class="cat-list">
+            {% for cat in categories %}
+                <li class="cat-item">
+                    {{ cat.name }} ({{ cat.applications.count }})
+                    <a href="{% url 'category_delete' cat.pk %}" style="color: #dc2626; margin-left: 6px; text-decoration: none;">[Удалить]</a>
+                </li>
+            {% endfor %}
+        </ul>
+    {% else %}
+        <p style="margin: 0; color: #666666;">Категории ещё не добавлены.</p>
+    {% endif %}
+</section>
+
+<h2 style="font-size: 18px; margin: 0 0 10px;">Все заявки</h2>
+
+<div class="filters">
+    <a href="{% url 'admin_panel' %}?status=all"
+       class="filter-link {% if status_filter == 'all' or not status_filter %}active{% endif %}">Все</a>
+    <a href="{% url 'admin_panel' %}?status=new"
+       class="filter-link {% if status_filter == 'new' %}active{% endif %}">Новые</a>
+    <a href="{% url 'admin_panel' %}?status=in_progress"
+       class="filter-link {% if status_filter == 'in_progress' %}active{% endif %}">В работе</a>
+    <a href="{% url 'admin_panel' %}?status=completed"
+       class="filter-link {% if status_filter == 'completed' %}active{% endif %}">Выполненные</a>
+</div>
+
+{% if applications %}
+    <ul class="app-list">
+        {% for app in applications %}
+            <li class="app-row">
+                <div class="app-main">
+                    {% if app.photo %}
+                        <a href="{{ app.photo.url }}" target="_blank">
+                            <img src="{{ app.photo.url }}" alt="План" class="app-thumb">
+                        </a>
+                    {% endif %}
+                    <div>
+                        <div style="font-size: 12px; color: #666666; margin-bottom: 3px;">
+                            #{{ app.pk }} • {{ app.created_at|date:"d.m.Y H:i" }} • {{ app.category.name }} • {{ app.user.username }} ({{ app.user.fio }})
+                        </div>
+                        <strong style="font-size: 15px;">{{ app.title }}</strong>
+                        <p style="margin: 4px 0 0; color: #444444;">{{ app.description }}</p>
+                        {% if app.comment %}
+                            <div class="comment-note">Комментарий: {{ app.comment }}</div>
+                        {% endif %}
+                    </div>
+                </div>
+
+                <div class="app-side">
+                    {% if app.status == 'new' %}
+                        <span class="status-label status-new">Новая</span>
+                        <a href="{% url 'admin_change_status' app.pk %}" class="btn btn-primary btn-sm">Сменить статус</a>
+                    {% elif app.status == 'in_progress' %}
+                        <span class="status-label status-progress">В работе</span>
+                    {% elif app.status == 'completed' %}
+                        <span class="status-label status-completed">Выполнено</span>
+                    {% endif %}
+                </div>
+            </li>
+        {% endfor %}
+    </ul>
+{% else %}
+    <div class="box">
+        Заявок по выбранному фильтру нет.
+    </div>
+{% endif %}
+{% endblock %}
