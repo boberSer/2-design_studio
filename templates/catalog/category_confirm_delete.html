@@ -3,8 +3,8 @@
 {% block title %}Удаление категории — Design.pro{% endblock %}
 
 {% block content %}
-<section class="box box-sm">
-    <h1 class="page-title" style="color: #dc2626;">Удаление категории</h1>
+<section class="panel panel-narrow">
+    <h1 class="page-title" style="color: #b91c1c;">Удаление категории</h1>
     <p>Вы действительно хотите удалить категорию <strong>«{{ category.name }}»</strong>?</p>
 
     <div class="warn-box">
@@ -13,7 +13,7 @@
 
     <form method="post">
         {% csrf_token %}
-        <div class="form-actions">
+        <div class="btn-row">
             <button type="submit" class="btn btn-danger">Удалить категорию</button>
             <a href="{% url 'admin_panel' %}" class="btn">Отмена</a>
         </div>

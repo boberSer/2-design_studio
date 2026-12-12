@@ -3,70 +3,69 @@
 {% block title %}Мои заявки — Design.pro{% endblock %}
 
 {% block content %}
-<div class="top-bar">
+<div class="head-bar">
     <div>
         <h1 class="page-title">Мои заявки</h1>
-        <p class="sub-text" style="margin-bottom: 0;">Список отправленных заявок на дизайн</p>
+        <p class="sub-text" style="margin-bottom: 0;">История обращений и статусы разработки</p>
     </div>
     <a href="{% url 'application_create' %}" class="btn btn-primary">+ Создать заявку</a>
 </div>
 
-<div class="filters">
+<div class="filter-tabs">
     <a href="{% url 'cabinet' %}?status=all"
-       class="filter-link {% if status_filter == 'all' or not status_filter %}active{% endif %}">Все</a>
+       class="filter-tab {% if status_filter == 'all' or not status_filter %}active{% endif %}">Все</a>
     <a href="{% url 'cabinet' %}?status=new"
-       class="filter-link {% if status_filter == 'new' %}active{% endif %}">Новые</a>
+       class="filter-tab {% if status_filter == 'new' %}active{% endif %}">Новые</a>
     <a href="{% url 'cabinet' %}?status=in_progress"
-       class="filter-link {% if status_filter == 'in_progress' %}active{% endif %}">В работе</a>
+       class="filter-tab {% if status_filter == 'in_progress' %}active{% endif %}">В работе</a>
     <a href="{% url 'cabinet' %}?status=completed"
-       class="filter-link {% if status_filter == 'completed' %}active{% endif %}">Выполненные</a>
+       class="filter-tab {% if status_filter == 'completed' %}active{% endif %}">Выполненные</a>
 </div>
 
 {% if applications %}
-    <ul class="app-list">
+    <div class="cards-two">
         {% for app in applications %}
-            <li class="app-row">
-                <div class="app-main">
+            <article class="req-card">
+                <div class="req-top">
                     {% if app.photo %}
                         <a href="{{ app.photo.url }}" target="_blank">
-                            <img src="{{ app.photo.url }}" alt="План" class="app-thumb">
+                            <img src="{{ app.photo.url }}" alt="План" class="req-thumb">
                         </a>
                     {% endif %}
                     <div>
-                        <div style="font-size: 12px; color: #666666; margin-bottom: 3px;">
+                        <div style="font-size: 12px; color: #616e7c; margin-bottom: 3px;">
                             {{ app.created_at|date:"d.m.Y H:i" }} • {{ app.category.name }}
                         </div>
-                        <strong style="font-size: 15px;">{{ app.title }}</strong>
-                        <p style="margin: 4px 0 0; color: #444444;">{{ app.description }}</p>
+                        <div style="font-weight: 600; margin-bottom: 4px;">{{ app.title }}</div>
+                        <div style="font-size: 13px; color: #3e4c59;">{{ app.description }}</div>
 
                         {% if app.status == 'in_progress' and app.comment %}
                             <div class="comment-note">
                                 <strong>Комментарий:</strong> {{ app.comment }}
                             </div>
-                        {% elif app.status == 'completed' and app.design_image %}
-                            <div style="margin-top: 8px;">
-                                <a href="{{ app.design_image.url }}" target="_blank" class="btn btn-sm">Посмотреть дизайн</a>
-                            </div>
                         {% endif %}
                     </div>
                 </div>
 
-                <div class="app-side">
+                <div class="req-foot">
                     {% if app.status == 'new' %}
-                        <span class="status-label status-new">Новая</span>
+                        <span class="badge-st st-new">Новая</span>
                         <a href="{% url 'application_delete' app.pk %}" class="btn btn-danger btn-sm">Удалить</a>
                     {% elif app.status == 'in_progress' %}
-                        <span class="status-label status-progress">В работе</span>
+                        <span class="badge-st st-progress">В работе</span>
                     {% elif app.status == 'completed' %}
-                        <span class="status-label status-completed">Выполнено</span>
+                        <span class="badge-st st-completed">Выполнено</span>
+                        {% if app.design_image %}
+                            <a href="{{ app.design_image.url }}" target="_blank" class="btn btn-sm">Посмотреть дизайн</a>
+                        {% endif %}
                     {% endif %}
                 </div>
-            </li>
+            </article>
         {% endfor %}
-    </ul>
+    </div>
 {% else %}
-    <div class="box">
-        <p style="margin: 0 0 10px;">Заявок по выбранному фильтру нет.</p>
+    <div class="panel">
+        <p style="margin: 0 0 10px;">Заявок с выбранным статусом нет.</p>
         <a href="{% url 'application_create' %}" class="btn btn-sm">Создать новую заявку</a>
     </div>
 {% endif %}

@@ -3,14 +3,14 @@
 {% block title %}Регистрация — Design.pro{% endblock %}
 
 {% block content %}
-<section class="box box-sm">
+<section class="panel panel-narrow panel-accent-left">
     <h1 class="page-title">Регистрация</h1>
-    <p class="sub-text">Заполните поля для создания учётной записи</p>
+    <p class="sub-text">Создание учётной записи клиента</p>
 
     <form method="post" novalidate>
         {% csrf_token %}
 
-        <div class="form-row">
+        <div class="form-group">
             <label for="{{ form.fio.id_for_label }}">ФИО *</label>
             {{ form.fio }}
             <small class="help-text">Только кириллические буквы, дефис и пробелы</small>
@@ -19,7 +19,7 @@
             {% endif %}
         </div>
 
-        <div class="form-row">
+        <div class="form-group">
             <label for="{{ form.username.id_for_label }}">Логин *</label>
             {{ form.username }}
             <small class="help-text">Только латиница и дефис</small>
@@ -28,7 +28,7 @@
             {% endif %}
         </div>
 
-        <div class="form-row">
+        <div class="form-group">
             <label for="{{ form.email.id_for_label }}">Email *</label>
             {{ form.email }}
             {% if form.email.errors %}
@@ -36,7 +36,7 @@
             {% endif %}
         </div>
 
-        <div class="form-row">
+        <div class="form-group">
             <label for="{{ form.password.id_for_label }}">Пароль *</label>
             {{ form.password }}
             {% if form.password.errors %}
@@ -44,7 +44,7 @@
             {% endif %}
         </div>
 
-        <div class="form-row">
+        <div class="form-group">
             <label for="{{ form.password_confirm.id_for_label }}">Повтор пароля *</label>
             {{ form.password_confirm }}
             {% if form.password_confirm.errors %}
@@ -60,11 +60,10 @@
             <div class="error-text" style="margin: -10px 0 12px;">{{ form.agree.errors.0 }}</div>
         {% endif %}
 
-        <button type="submit" class="btn btn-primary btn-full">Зарегистрироваться</button>
+        <div class="btn-row">
+            <button type="submit" class="btn btn-primary">Зарегистрироваться</button>
+            <a href="{% url 'login' %}" class="btn">Уже есть аккаунт</a>
+        </div>
     </form>
-
-    <p style="margin: 14px 0 0; font-size: 13px; text-align: center;">
-        Уже есть аккаунт? <a href="{% url 'login' %}">Войти</a>
-    </p>
 </section>
 {% endblock %}

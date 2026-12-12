@@ -3,14 +3,14 @@
 {% block title %}Вход — Design.pro{% endblock %}
 
 {% block content %}
-<section class="box box-sm">
-    <h1 class="page-title">Вход</h1>
+<section class="panel panel-narrow panel-accent-left">
+    <h1 class="page-title">Авторизация</h1>
     <p class="sub-text">Введите логин и пароль для входа в личный кабинет</p>
 
     <form method="post" novalidate>
         {% csrf_token %}
 
-        <div class="form-row">
+        <div class="form-group">
             <label for="{{ form.username.id_for_label }}">Логин</label>
             {{ form.username }}
             {% if form.username.errors %}
@@ -18,7 +18,7 @@
             {% endif %}
         </div>
 
-        <div class="form-row">
+        <div class="form-group">
             <label for="{{ form.password.id_for_label }}">Пароль</label>
             {{ form.password }}
             {% if form.password.errors %}
@@ -26,11 +26,10 @@
             {% endif %}
         </div>
 
-        <button type="submit" class="btn btn-primary btn-full">Войти</button>
+        <div class="btn-row">
+            <button type="submit" class="btn btn-primary">Войти</button>
+            <a href="{% url 'register' %}" class="btn">Регистрация</a>
+        </div>
     </form>
-
-    <p style="margin: 14px 0 0; font-size: 13px; text-align: center;">
-        Нет аккаунта? <a href="{% url 'register' %}">Зарегистрироваться</a>
-    </p>
 </section>
 {% endblock %}
